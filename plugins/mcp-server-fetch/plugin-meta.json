@@ -1,8 +1,8 @@
 {
   "name": "mcp-server-fetch",
   "displayName": "Fetch MCP Server",
-  "version": "2026.12.25",
-  "description": "把官方 mcp-server-fetch 包装为 NoPass Agent 插件：通过 stdio MCP 抓取公网网页并提取为 Markdown；默认拒绝私有、回环和链路本地地址，不启动 Node.js 提取器。",
+  "version": "2027.1.2",
+  "description": "保留上游 mcp-server-fetch 业务实现并改用宿主机 Python 与 APT 组件：通过 stdio MCP 抓取公网网页并提取为 Markdown；默认拒绝私有、回环和链路本地地址，不启动 Node.js。",
   "author": {
     "name": "韩冬",
     "url": "https://hdconsultatio.com/"
@@ -27,10 +27,7 @@
         "--no-readability-js",
         "--timeout-ms",
         "20000"
-      ],
-      "env": {
-        "PYTHONPATH": "${PLUGIN_ROOT}/site-packages"
-      }
+      ]
     }
   }
 }

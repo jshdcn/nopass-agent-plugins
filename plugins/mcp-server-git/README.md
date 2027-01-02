@@ -1,11 +1,13 @@
 # mcp-server-git
 
-官方`modelcontextprotocol/servers`中git参考服务器的NoPass Agent插件包装。
+NoPass Agent 的 git 插件。保留上游`mcp-server-git 2026.12.25`的业务实现，继续用GitPython操作仓库；运行时使用宿主机`python3`和APT安装的Python库，不再打包`site-packages/`或从PyPI拉wheel。
 
-- 上游版本：2026.12.25
-- 传输方式：stdio MCP
-- 宿主机依赖：`git`命令
-- 上游协议：MIT
+- 传输方式：stdio MCP（协议版本2026-07-28，由插件内轻量`mcp`兼容层实现）
+- 运行入口：`bin/mcp-server-git`
+- 业务代码：上游`mcp_server_git`原样保留，15个工具与2个prompt沿用上游
+- APT依赖：`python3-git`（GitPython 3.1.46）、`python3-gitdb`、`python3-smmap`、`python3-pydantic`、`python3-click`、`python3-uvicorn`、`python3-starlette`
+- 兼容适配：极简`mcp` SDK接口层；GitPython使用APT的3.1.46，上游声明的3.1.60仅在用到新增API时做点状适配；当前工具路径在3.1.46上测试通过
+- 启动参数：`--transport stdio`
 
 ## 安全说明
 
@@ -16,7 +18,3 @@
 ```
 
 `git_add`、`git_commit`、`git_reset`、`git_checkout`、`git_merge`属于变更操作；仓库hooks和配置可能执行程序。
-
-## 依赖
-
-运行时Python依赖放在插件`site-packages/`，启动脚本把该目录加入`PYTHONPATH`。原生wheel按构建架构锁定；跨架构构建时需要重新下载对应wheel并校验摘要。

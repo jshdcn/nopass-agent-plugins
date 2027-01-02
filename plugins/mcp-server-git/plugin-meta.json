@@ -1,8 +1,8 @@
 {
   "name": "mcp-server-git",
   "displayName": "Git MCP Server",
-  "version": "2026.12.25",
-  "description": "把官方 mcp-server-git 包装为 NoPass Agent 插件：通过 stdio MCP 读取、检索和操作 Git 仓库；包含状态、提交、分支、diff、合并等工具。未锁定仓库路径时，作用域是服务账号可触达的 Git 仓库。",
+  "version": "2027.1.2",
+  "description": "保留上游 mcp-server-git 业务实现并改用宿主机 Python 与 APT 组件（GitPython）：通过 stdio MCP 读取、检索和操作 Git 仓库；包含状态、提交、分支、diff、合并等工具。未锁定仓库路径时，作用域是服务账号可触达的 Git 仓库。",
   "author": {
     "name": "韩冬",
     "url": "https://hdconsultatio.com/"
@@ -24,10 +24,7 @@
       "args": [
         "--transport",
         "stdio"
-      ],
-      "env": {
-        "PYTHONPATH": "${PLUGIN_ROOT}/site-packages"
-      }
+      ]
     }
   }
 }
