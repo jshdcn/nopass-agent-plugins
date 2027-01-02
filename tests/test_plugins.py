@@ -161,9 +161,10 @@ class FetchTests(unittest.TestCase):
         text = responses[1]["result"]["content"][0]["text"]
         self.assertFalse(responses[1]["result"]["isError"])
         self.assertIn("# Sample Page", text)
-        self.assertIn("**world**", text)
-        self.assertIn("[link](/next)", text)
+        self.assertIn("# Heading", text)
+        self.assertIn("Hello world and link.", text)
         self.assertIn("First list item", text)
+        self.assertNotIn("skip navigation", text)
         self.assertIn("```", text)
         self.assertIn("print(1)", text)
 
@@ -204,6 +205,7 @@ class FetchTests(unittest.TestCase):
             "--transport", "stdio",
             "--ignore-robots-txt",
             "--allow-private-ips",
+            "--no-readability-js",
         )
         raw_text = responses[1]["result"]["content"][0]["text"]
         self.assertIn("<html", raw_text)

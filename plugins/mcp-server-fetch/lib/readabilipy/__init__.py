@@ -1,7 +1,7 @@
-"""Compatibility package for readabilipy, backed by APT's python3-readability.
+from .simple_json import simple_json_from_html_string
+from .simple_tree import simple_tree_from_html_string
 
-The upstream fetch server calls readabilipy's pure-Python extractor through
-``readabilipy.simple_json.simple_json_from_html_string(html,
-use_readability=False)``. The system package provides the equivalent
-Readability extractor; this facade only adapts its return shape.
-"""
+__all__ = [
+    'simple_json_from_html_string',
+    'simple_tree_from_html_string',
+]
