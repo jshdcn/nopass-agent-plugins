@@ -7,7 +7,7 @@
 | 插件名 | 名称 | 版本 | 说明 |
 | --- | --- | --- | --- |
 | `anti-cheating-assistant` | 风控助手 | 1.1.0 | 业务安全、风控与反作弊助手，支持业务梳理、三流图建模、风险分析、问题定位、方案设计与黑话查询。详见 [插件说明](plugins/anti-cheating-assistant/README.md) |
-| `mcp-server-fetch` | Fetch MCP Server | 2027.1.2 | 保留上游业务逻辑，使用APT组件完成HTTP抓取与HTML转Markdown，默认拒绝私有/回环/链路本地地址。详见 [插件说明](plugins/mcp-server-fetch/README.md) |
+| `mcp-server-fetch` | Fetch MCP Server | 2027.1.2 | 保留上游业务逻辑与markdownify源码，使用APT组件完成HTTP抓取、HTML提取与Markdown转换，默认拒绝私有/回环/链路本地地址。详见 [插件说明](plugins/mcp-server-fetch/README.md) |
 | `mcp-server-git` | Git MCP Server | 2027.1.2 | 保留上游业务逻辑，使用APT的GitPython完成Git仓库读取、检索与变更操作。详见 [插件说明](plugins/mcp-server-git/README.md) |
 
 ## 目录结构
@@ -71,7 +71,7 @@ nopass-agent-plugins/
 
 ## stdio Python运行时
 
-本仓库不再维护`runtime.lock.json`，也不再运行`pip download`或向插件打包`site-packages/`。stdio MCP插件源码放在`plugins/<name>/lib/`，启动脚本使用宿主机`python3`及系统`dist-packages`；上游业务逻辑原样保留，第三方库改为使用Debian/Ubuntu的APT包，不再从PyPI拉取wheel。APT仓库没有官方`mcp` SDK，因此插件内提供极简MCP协议兼容层；`fetch`的`markdownify`与`readabilipy`在APT中无对应包，分别通过薄适配层转调系统的`python3-html2text`与`python3-readability`。
+本仓库不再维护`runtime.lock.json`，也不再运行`pip download`或向插件打包`site-packages/`。stdio MCP插件源码放在`plugins/<name>/lib/`，启动脚本使用宿主机`python3`及系统`dist-packages`；上游业务逻辑原样保留，第三方库改为使用Debian/Ubuntu的APT包，不再从PyPI拉取wheel。APT仓库没有官方`mcp` SDK，因此插件内提供极简MCP协议兼容层；`fetch`的`markdownify`在APT中无包，原样内置其1.2.4源码并保留MIT许可证；`readabilipy`通过薄适配层转调系统的`python3-readability`。
 
 ### 更新黑话词典
 

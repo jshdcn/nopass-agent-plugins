@@ -164,6 +164,7 @@ class FetchTests(unittest.TestCase):
         self.assertIn("**world**", text)
         self.assertIn("[link](/next)", text)
         self.assertIn("First list item", text)
+        self.assertIn("```", text)
         self.assertIn("print(1)", text)
 
         blocked = responses[2]["result"]

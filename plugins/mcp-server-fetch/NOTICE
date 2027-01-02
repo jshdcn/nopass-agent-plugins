@@ -2,10 +2,15 @@ mcp-server-fetch (NoPass Agent plugin)
 
 Copyright (c) 2027 韩冬 / 北京挹江科技
 
-The plugin's lightweight MCP SDK compatibility layer and dependency
-adapters (markdownify -> python3-html2text, readabilipy.simple_json ->
-python3-readability) are original code licensed under the MIT License
-(see the repository LICENSE file).
+The plugin's lightweight MCP SDK compatibility layer and the
+readabilipy.simple_json -> python3-readability adapter are original code
+licensed under the MIT License (see the repository LICENSE file).
+
+The plugin bundles markdownify 1.2.4 source code unchanged (lib/markdownify/),
+Copyright 2012-2018 Matthew Tretter, licensed under the MIT License. Its
+license text is retained at
+lib/markdownify-1.2.4.dist-info/licenses/LICENSE and METADATA at
+lib/markdownify-1.2.4.dist-info/METADATA.
 
 The business implementation, tool description and schema come from
 mcp-server-fetch 2026.12.25 in modelcontextprotocol/servers,

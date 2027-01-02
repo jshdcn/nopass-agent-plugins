@@ -10,7 +10,7 @@ description: Use this plugin when the assistant needs to fetch a public URL and 
 ## 能力边界
 
 - 只抓取公网URL；私有地址、回环地址和链路本地地址默认拒绝。
-- 网络请求使用APT安装的httpx；HTML正文提取与Markdown转换分别使用APT的python3-readability与python3-html2text。
+- 网络请求使用APT安装的httpx；HTML正文提取使用APT的python3-readability，Markdown转换使用插件内原样内置的markdownify 1.2.4（仅依赖APT的python3-bs4）。
 - 不启动Node.js/Readability.js，不执行页面JavaScript。
 - 单次请求超时默认20000ms；工具参数可在服务端允许范围内覆盖。
 - 响应体上限5MiB。

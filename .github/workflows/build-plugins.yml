@@ -34,7 +34,7 @@ jobs:
           sudo apt-get install -y python3-jsonschema curl git \
             python3-git python3-gitdb python3-smmap \
             python3-httpx python3-httpcore python3-anyio \
-            python3-protego python3-bs4 python3-readability python3-html2text \
+            python3-protego python3-bs4 python3-readability \
             python3-pydantic python3-click python3-uvicorn python3-starlette
 
       - uses: actions/setup-node@v4
