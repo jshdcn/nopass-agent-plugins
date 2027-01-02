@@ -1,13 +1,13 @@
-mcp-server-git (NoPass Agent Debian-native rewrite)
+mcp-server-git (NoPass Agent plugin)
 
 Copyright (c) 2027 韩冬 / 北京挹江科技
 
-This plugin's stdlib MCP protocol layer and system git CLI implementation are
-original code licensed under the MIT License (see the repository LICENSE file).
+The plugin's lightweight MCP SDK compatibility layer is original code
+licensed under the MIT License (see the repository LICENSE file).
 
-The tool names, descriptions, argument schemas, output conventions and safety
-guards follow the upstream mcp-server-git reference server from
-modelcontextprotocol/servers, Copyright (c) 2024 Anthropic, PBC, also licensed
+The business implementation, tool descriptions, argument schemas, prompts
+and safety guards come from mcp-server-git 2026.12.25 in
+modelcontextprotocol/servers, Copyright (c) 2024 Anthropic, PBC, licensed
 under the MIT License:
 
   https://github.com/modelcontextprotocol/servers/tree/main/src/git

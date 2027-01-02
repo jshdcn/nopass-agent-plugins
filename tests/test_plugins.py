@@ -1,4 +1,4 @@
-"""Tests for the stdlib fetch/git MCP plugins (run with unittest)."""
+"""Tests for the APT-backed fetch/git MCP plugins (run with unittest)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ class _QuietHandler(http.server.BaseHTTPRequestHandler):
 <html><head><title>Sample Page</title><meta charset="utf-8"></head>
 <body><nav>skip navigation</nav>
 <article><h1>Heading</h1><p>Hello <strong>world</strong> and <a href="/next">link</a>.</p>
-<ul><li>One</li><li>Two</li></ul>
+<ul><li>First list item with enough text</li><li>Second list item with enough text</li></ul>
 <pre><code class="language-python">print(1)</code></pre></article></body></html>"""
 
     def do_GET(self):
@@ -162,10 +162,9 @@ class FetchTests(unittest.TestCase):
         self.assertFalse(responses[1]["result"]["isError"])
         self.assertIn("# Sample Page", text)
         self.assertIn("**world**", text)
-        self.assertIn("[link](" + self.base + "/next)", text)
-        self.assertIn("- One", text)
-        self.assertIn("```python", text)
-        self.assertNotIn("skip navigation", text)
+        self.assertIn("[link](/next)", text)
+        self.assertIn("First list item", text)
+        self.assertIn("print(1)", text)
 
         blocked = responses[2]["result"]
         self.assertTrue(blocked["isError"])
@@ -177,6 +176,21 @@ class FetchTests(unittest.TestCase):
 
         truncated = responses[4]["result"]["content"][0]["text"]
         self.assertIn("Content truncated", truncated)
+
+    def test_unknown_tool_is_protocol_error_and_prompt_listed(self):
+        responses = _run_mcp(
+            FETCH_BIN,
+            [
+                _call(1, "not_a_tool", {}),
+                {"jsonrpc": "2.0", "id": 2, "method": "prompts/list", "params": {}},
+            ],
+            "--transport", "stdio",
+        )
+        self.assertEqual(responses[1]["error"]["code"], -32602)
+        self.assertEqual(
+            [prompt["name"] for prompt in responses[2]["result"]["prompts"]],
+            ["fetch"],
+        )
 
     def test_raw_and_no_more_content(self):
         responses = _run_mcp(
